@@ -1,0 +1,27 @@
+{
+  "model": "sonnet",
+  "permissions": {
+    "allow": [
+      "Bash(git status)",
+      "Bash(git diff:*)",
+      "Bash(uv run pytest:*)"
+    ],
+    "deny": [
+      "Bash(git push:*)",
+      "Read(./.env)",
+      "Read(./secrets/**)"
+    ]
+  },
+  "extraKnownMarketplaces": {
+    "acme-team": {
+      "source": {
+        "source": "git",
+        "url": "https://git.example.com/acme/plugins.git",
+        "ref": "v1.0.0"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "team-conventions@acme-team": true
+  }
+}

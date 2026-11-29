@@ -1,0 +1,40 @@
+# A collector for one team: OTLP in over HTTP, a file out.
+# The lab writes to a file so a run's export can be read back;
+# a team's collector would export to its metrics store instead.
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  # The lab's records are published, so it drops who ran the
+  # session. A team keeps user.email to see usage per person.
+  attributes/identity:
+    actions:
+      - key: user.email
+        action: delete
+      - key: user.account_uuid
+        action: delete
+      - key: user.account_id
+        action: delete
+      - key: user.id
+        action: delete
+      - key: organization.id
+        action: delete
+  batch: {}
+
+exporters:
+  file:
+    path: /out/telemetry.jsonl
+
+service:
+  pipelines:
+    metrics:
+      receivers: [otlp]
+      processors: [attributes/identity, batch]
+      exporters: [file]
+    logs:
+      receivers: [otlp]
+      processors: [attributes/identity, batch]
+      exporters: [file]

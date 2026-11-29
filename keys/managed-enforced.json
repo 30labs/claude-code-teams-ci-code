@@ -1,0 +1,5 @@
+{
+  "apiKeyHelper": "/lab/keys/key-helper.sh",
+  "availableModels": ["sonnet", "haiku"],
+  "enforceAvailableModels": true
+}

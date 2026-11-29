@@ -1,0 +1,24 @@
+[project]
+name = "claude-code-teams-ci-lab"
+version = "0.1.0"
+description = "Runs and checks for One Setup, Whole Team"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=8", "pyyaml>=6", "ruff>=0.14"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+filterwarnings = ["error"]
+addopts = "-p no:cacheprovider"
+
+[tool.ruff]
+line-length = 64
+# The practice service is review input: its branches stay as the
+# recorded runs reviewed them.
+extend-exclude = ["practice/reports"]

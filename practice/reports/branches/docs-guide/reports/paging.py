@@ -1,0 +1,16 @@
+"""Pages of a list, for the report index."""
+
+
+def page_count(total: int, size: int) -> int:
+    """Return how many pages of `size` hold `total` items."""
+    if size < 1:
+        raise ValueError(f"page size must be positive: {size}")
+    return max(1, -(-total // size))
+
+
+def page(items: list, number: int, size: int) -> list:
+    """Return page `number` (from 1) of `items`."""
+    if not 1 <= number <= page_count(len(items), size):
+        raise ValueError(f"no page {number}")
+    start = (number - 1) * size
+    return items[start : start + size]

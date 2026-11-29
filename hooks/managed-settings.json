@@ -1,0 +1,16 @@
+{
+  "allowManagedHooksOnly": true,
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/etc/claude-code/guard.py"
+          }
+        ]
+      }
+    ]
+  }
+}

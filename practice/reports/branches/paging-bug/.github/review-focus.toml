@@ -1,0 +1,32 @@
+# Read by .github/scripts/prepare_review.py before each review.
+
+# Changed lines above this skip the review, with a comment.
+max_lines = 400
+
+# Paths the review never reads: files a tool generates.
+ignore = ["uv.lock"]
+
+# A change to nothing but these paths, or ignored ones, is not
+# reviewed: there is no code in it to be wrong.
+skip_if_only = ["*.md", "docs/"]
+
+# Each focus is added to the prompt when a changed file matches
+# one of its paths (* also matches /).
+[[focus]]
+paths = ["reports/store.py", "reports/fetch.py"]
+text = """
+These files take names and URLs from users. Check that no name
+reaches a file outside the saved directory, and that every
+request has a timeout and goes only where it was sent."""
+
+[[focus]]
+paths = ["reports/stats.py", "reports/paging.py"]
+text = """
+These files do arithmetic on lists. Check empty input, the
+first and last item, and totals that divide exactly."""
+
+[[focus]]
+paths = ["tests/*"]
+text = """
+Check that each changed test would fail if the code it covers
+broke, rather than passing whatever the code returns."""

@@ -1,0 +1,12 @@
+{
+  "name": "acme-team",
+  "owner": { "name": "Acme platform team" },
+  "description": "The tools every Acme repository shares.",
+  "plugins": [
+    {
+      "name": "team-conventions",
+      "source": "./plugins/team-conventions",
+      "description": "How Acme writes changelog entries."
+    }
+  ]
+}

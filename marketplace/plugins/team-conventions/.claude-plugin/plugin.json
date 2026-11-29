@@ -1,0 +1,6 @@
+{
+  "name": "team-conventions",
+  "version": "1.0.0",
+  "description": "How Acme writes changelog entries.",
+  "author": { "name": "Acme platform team" }
+}
