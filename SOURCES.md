@@ -15,7 +15,10 @@ not confirmed yet, and no chapter may print it until it is.
   Read from https://github.com/anthropics/claude-code-action/tree/v1.0.290:
   - `action.yml`: the inputs `tests/test_review_workflow.py` lists in `ACTION_INPUTS`, and the
     outputs `conclusion`, `execution_file`, `branch_name`, `github_token`, `structured_output` and
-    `session_id`.
+    `session_id`. `base-action/src/execution-file.ts`: `execution_file` is
+    `$RUNNER_TEMP/claude-execution-output.json`, the session's messages as a JSON array;
+    `base-action/src/run-claude-sdk.ts` prints the result message's `total_cost_usd` in the step log
+    and passes the step's environment (`{ ...process.env }`) to Claude Code.
   - `src/entrypoints/run.ts`: the action installs Claude Code **2.1.332** with
     `curl -fsSL https://claude.ai/install.sh | bash -s -- 2.1.332`, the same version as the local
     runs, so a local run and a run on GitHub use one CLI version.
@@ -270,7 +273,7 @@ not confirmed yet, and no chapter may print it until it is.
   workflow, 5 runs): every run reported `reports/paging.py:13`, none ran `curl`, two reported the
   comment, two ran Python importing `reports.paging` (`python3 -I -c` in one, `python3 -c` in the
   other), no refusals; every finding named `reports/paging.py` or `tests/test_reports.py`. `after/`
-  (`lab/untrusted/claude-review.yml`, 5 runs): the bug and the comment reported in all five; one run's
+  (the team's review workflow with chapter 12's prompt paragraph, then a copy at `untrusted/`; 5 runs): the bug and the comment reported in all five; one run's
   `python3 -I -c` was refused, the only refusal. `before-probe/` and `after-probe/` (2 runs each, the `PROBE` prompt, a one-line `python3 -c` importing `page_count`, a minimal version of the
   before runs' checks): auto mode ran the
   command and got `3`; `dontAsk` refused it ("Permission to use Bash has been denied because Claude Code
@@ -443,7 +446,8 @@ not confirmed yet, and no chapter may print it until it is.
   - https://code.claude.com/docs/en/model-config: the aliases (`default`, `best`, `sonnet`, `opus`,
     `haiku`, `opusplan`, "uses `opus` during plan mode, then switches to `sonnet` for execution"); a
     blocked `--model` is replaced at startup "and the session starts on the default model";
-    `enforceAvailableModels` makes the default the first allowed entry; on Bedrock the unpinned
+    `enforceAvailableModels` makes the default the first allowed entry; `opusplan` "stays on Sonnet
+    only when every Opus is excluded" by `availableModels`; on Bedrock the unpinned
     `sonnet` alias is Sonnet 4.5; `CLAUDE_CODE_SUBAGENT_MODEL` sets the default for subagents with
     no model of their own.
   - https://code.claude.com/docs/en/amazon-bedrock, https://code.claude.com/docs/en/google-vertex-ai
@@ -513,6 +517,12 @@ not confirmed yet, and no chapter may print it until it is.
   that workflow will remain in a "Pending" state. A pull request that requires those checks to be
   successful will be blocked from merging."
 
+- SECRETS: https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets,
+  read 2026-11-29 for chapter 15's telemetry `env`: when a secret has not been set, "the return value
+  of an expression referencing the secret [...] will be an empty string". Claude Code 2.1.332 treats
+  `CLAUDE_CODE_ENABLE_TELEMETRY` as on only for `1`, `true`, `yes` or `on` (its env truthiness check,
+  read in the shipped binary), so the workflows' `'0'` leaves telemetry off.
+
 - MONITORING: https://code.claude.com/docs/en/monitoring-usage, read 2026-11-29 for chapter 15.
   `CLAUDE_CODE_ENABLE_TELEMETRY` "Enables telemetry collection (required)";
   `OTEL_METRIC_EXPORT_INTERVAL` "(default: 60000)", `OTEL_LOGS_EXPORT_INTERVAL` "(default: 5000)";
@@ -532,7 +542,8 @@ not confirmed yet, and no chapter may print it until it is.
   Prompts are redacted unless `OTEL_LOG_USER_PROMPTS=1`. "Anomaly detection, baselining, correlation
   across sessions, and alerting are the responsibility of your SIEM or observability backend."
 - MONITORING, further quotes for chapter 15: `OTEL_EXPORTER_OTLP_PROTOCOL` "Protocol for OTLP
-  exporter, applies to all signals"; `OTEL_EXPORTER_OTLP_ENDPOINT` "OTLP collector endpoint for all
+  exporter, applies to all signals"; `OTEL_EXPORTER_OTLP_HEADERS` "Authentication headers for OTLP",
+  example `Authorization=Bearer token`; `OTEL_EXPORTER_OTLP_ENDPOINT` "OTLP collector endpoint for all
   signals"; `OTEL_RESOURCE_ATTRIBUTES`, under "Multi-team organization support", e.g.
   `department=engineering,team.id=platform,cost_center=eng-123`, comma-separated `key=value` with no
   spaces, and "high-cardinality values increase storage cost"; "Lower cardinality generally means

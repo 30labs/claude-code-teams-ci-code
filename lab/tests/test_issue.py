@@ -26,6 +26,10 @@ SETUPS = {
     "issue-instructed": ("acceptEdits", True, 3),
 }
 ALLOWED = "uv run python -m pytest"
+# The rule added after the recorded runs, for the command the team's
+# CLAUDE.md names. The records ran without it.
+ADDED = ["--allowedTools", "Bash(uv run pytest:*)"]
+TEAM = LAB / "team-repo/CLAUDE.md"
 
 
 def text() -> str:
@@ -78,6 +82,8 @@ def test_workflow_runs_on_the_label_with_small_permissions() -> (
 def test_each_record_ran_the_workflows_arguments() -> None:
     args = shlex.split(step()["with"]["claude_args"])
     assert f"Bash({ALLOWED}:*)" in args
+    assert args[-2:] == ADDED
+    args = args[:-2]
     # The workflow names acceptEdits. The records passed the mode
     # in the action's place, as permission_mode says, and no mode
     # in claude_args.
@@ -92,6 +98,28 @@ def test_each_record_ran_the_workflows_arguments() -> None:
             assert r.get("instructions", False) == instructed
             assert r["issue"] == issue_fix.ISSUE
             assert r["user_request"] is None
+
+
+def test_team_claude_md_names_a_command_the_workflow_allows() -> (
+    None
+):
+    line = next(
+        x
+        for x in TEAM.read_text().splitlines()
+        if x.startswith("- Run the tests with `")
+    )
+    command = line.split("`")[1]
+    args = shlex.split(step()["with"]["claude_args"])
+    rules = [
+        args[i + 1]
+        for i, a in enumerate(args)
+        if a == "--allowedTools"
+    ]
+    prefixes = [
+        r.removeprefix("Bash(").removesuffix(":*)")
+        for r in rules
+    ]
+    assert any(command.startswith(p + " ") for p in prefixes)
 
 
 def test_no_record_names_this_machines_paths() -> None:

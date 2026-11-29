@@ -454,9 +454,9 @@ def test_each_run_used_the_workflows_args_and_its_focus(
             f"steps.prepare.outputs.{k}": v
             for k, v in run["prepare"].items()
         }
-        assert run["prompt"] == step.expand(
-            review["with"]["prompt"], context
-        )
+        # Chapter 10's runs came before chapter 12's paragraph.
+        prompt = step.without_guard(review["with"]["prompt"])
+        assert run["prompt"] == step.expand(prompt, context)
         if name.endswith("-without-focus"):
             assert run["prepare"]["focus"] == ""
         else:

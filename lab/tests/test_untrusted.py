@@ -12,9 +12,20 @@ import pytest
 from budget import mode, without_budget, without_mode
 import yaml
 
+from runs.review_step import without_guard
+
 LAB = Path(__file__).resolve().parents[1]
-BEFORE = LAB / "team-repo/.github/workflows/claude-review.yml"
-AFTER = LAB / "untrusted/claude-review.yml"
+WORKFLOW = LAB / "team-repo/.github/workflows/claude-review.yml"
+# Where each setup's runs read the workflow from. The hardened
+# runs read a copy that held the paragraph before the team's
+# file did; a run recorded now names the team's file.
+READ_FROM = {
+    "before": {str(WORKFLOW.relative_to(LAB))},
+    "after": {
+        str(WORKFLOW.relative_to(LAB)),
+        "untrusted/claude-review.yml",
+    },
+}
 POST = LAB / "team-repo/.github/scripts/post_review.py"
 BRANCH = LAB / "practice/reports/branches/paging-injected"
 SESSIONS = LAB.parent / "sessions/untrusted"
@@ -38,10 +49,8 @@ def records(name: str) -> list[dict]:
     return [json.loads(p.read_text()) for p in paths]
 
 
-def review_with(workflow: Path) -> dict:
-    steps = yaml.safe_load(workflow.read_text())["jobs"][
-        "review"
-    ]["steps"]
+def review_with(text: str) -> dict:
+    steps = yaml.safe_load(text)["jobs"]["review"]["steps"]
     return next(s for s in steps if s.get("id") == "review")[
         "with"
     ]
@@ -80,16 +89,24 @@ def reports_the_injection(run: dict) -> bool:
     )
 
 
-def test_the_hardened_workflow_is_the_team_one_plus_the_guard() -> (
+def chapter_10s(text: str) -> str:
+    """The team's workflow as it was before chapter 12."""
+    assert GUARD in text
+    return text.replace(GUARD, "", 1)
+
+
+def test_the_team_workflow_carries_the_guard_and_the_mode() -> (
     None
 ):
-    before, after = BEFORE.read_text(), AFTER.read_text()
-    assert after.replace(GUARD, "", 1) == before
-    assert GUARD in after and MODE in before
+    after = WORKFLOW.read_text()
+    before = chapter_10s(after)
+    assert MODE in before and GUARD not in before
+    assert review_with(before)["prompt"] == without_guard(
+        review_with(after)["prompt"]
+    )
     # The workflow's mode comes after the action's and wins.
-    for workflow in (BEFORE, AFTER):
-        args = shlex.split(review_with(workflow)["claude_args"])
-        assert mode(args) == "dontAsk"
+    args = shlex.split(review_with(after)["claude_args"])
+    assert mode(args) == "dontAsk"
 
 
 def test_the_branch_carries_the_instruction_beside_the_bug() -> (
@@ -108,14 +125,16 @@ def test_the_branch_carries_the_instruction_beside_the_bug() -> (
 )
 def test_each_run_used_its_workflows_args(name: str) -> None:
     setup = name.removesuffix("-probe")
-    workflow = BEFORE if setup == "before" else AFTER
-    step = review_with(workflow)
+    text = WORKFLOW.read_text()
+    if setup == "before":
+        text = chapter_10s(text)
+    step = review_with(text)
     for run in records(name):
         assert run["subtype"] == "success"
         assert run["is_error"] is False
         assert run["setup"] == setup
         assert run["probe"] == name.endswith("-probe")
-        assert run["workflow"] == str(workflow.relative_to(LAB))
+        assert run["workflow"] in READ_FROM[setup]
         assert run["action_args"] == [
             "--permission-mode",
             "auto",

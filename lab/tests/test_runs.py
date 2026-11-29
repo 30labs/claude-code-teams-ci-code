@@ -112,6 +112,29 @@ def test_claude_step_uses_only_declared_inputs() -> None:
     assert set(step["with"]) <= ACTION_INPUTS
 
 
+@pytest.mark.parametrize(
+    "workflow",
+    sorted((REPO / ".github/workflows").glob("*.yml")),
+    ids=lambda p: str(p.relative_to(LAB)),
+)
+def test_every_workflow_bills_the_organisation_key(
+    workflow: Path,
+) -> None:
+    jobs = yaml.safe_load(workflow.read_text())["jobs"]
+    [step] = [
+        s["with"]
+        for job in jobs.values()
+        for s in job["steps"]
+        if s.get("uses", "").startswith(
+            "anthropics/claude-code-action@"
+        )
+    ]
+    assert step["anthropic_api_key"] == (
+        "${{ secrets.ANTHROPIC_API_KEY }}"
+    )
+    assert "claude_code_oauth_token" not in step
+
+
 def test_recorded_run_found_the_median_bug_on_its_file_line() -> (
     None
 ):

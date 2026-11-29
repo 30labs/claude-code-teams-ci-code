@@ -30,6 +30,9 @@ it needs `bun` and network access to fetch the pinned action, whose own code
 (`tools/tag_prompt.ts`) builds the prompt, and `tools/comment_server.py` records the comment
 Claude would post.
 
+The workflows themselves never use a subscription: on GitHub they read the organisation's
+Console key from the `ANTHROPIC_API_KEY` secret.
+
 `uv run python runs/review_step.py --repo reports --repeat 5 paging-bug` runs the prepare
 step and the Claude step on a branch of the report service five times, and records each run
 under `../sessions/review/`. `--without-focus` runs the same prompt without its focus.

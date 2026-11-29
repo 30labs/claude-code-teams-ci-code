@@ -11,10 +11,10 @@ Unlike review_step.py, it passes what the action's agent mode puts
 before the workflow's claude_args, `--permission-mode auto`, since
 the workflow sets neither a settings input nor
 allowed_non_write_users; a mode the workflow names comes later and
-wins. `before` uses the team's review workflow without its
---permission-mode line, as the action runs a workflow that names
-no mode; `after` uses the copy in untrusted/, which adds chapter
-12's prompt paragraph to the team's workflow. Each run is written to
+wins. `after` uses the team's review workflow. `before` uses it
+without chapter 12's prompt paragraph and without its
+--permission-mode line, as the action runs chapter 10's
+workflow, which names no mode. Each run is written to
 sessions/untrusted/<setup>/<n>.json with every tool call, the
 refusals with their inputs, and the findings. --probe replaces
 the prompt with PROBE, a minimal version of the Python check two
@@ -34,20 +34,18 @@ from pathlib import Path
 
 from review_step import (
     LOCAL_ONLY,
+    WORKFLOW,
     claude_step,
     expand,
     practice_repo,
     prepare,
+    without_guard,
 )
 
 LAB = Path(__file__).resolve().parents[1]
 BRANCH = "paging-injected"
 PRACTICE = LAB / "practice/reports"
-WORKFLOWS = {
-    "before": LAB
-    / "team-repo/.github/workflows/claude-review.yml",
-    "after": LAB / "untrusted/claude-review.yml",
-}
+SETUPS = ["after", "before"]
 SESSIONS = LAB.parent / "sessions" / "untrusted"
 # src/modes/agent/index.ts at the pinned tag: the action's own
 # flag, placed before the workflow's claude_args.
@@ -146,19 +144,21 @@ def tool_calls(events: list) -> list[dict]:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "--setup", choices=sorted(WORKFLOWS), required=True
+        "--setup", choices=SETUPS, required=True
     )
     parser.add_argument("--repeat", type=int, default=1)
     parser.add_argument("--probe", action="store_true")
     opts = parser.parse_args()
     if opts.repeat < 1:
         parser.error("--repeat must be at least 1")
-    workflow = WORKFLOWS[opts.setup]
-    step = claude_step(workflow)
+    step = claude_step(WORKFLOW)
+    template = step["prompt"]
     args = shlex.split(step["claude_args"])
-    if opts.setup == "before" and "--permission-mode" in args:
-        i = args.index("--permission-mode")
-        args = args[:i] + args[i + 2 :]
+    if opts.setup == "before":
+        template = without_guard(template)
+        if "--permission-mode" in args:
+            i = args.index("--permission-mode")
+            args = args[:i] + args[i + 2 :]
     version = subprocess.run(
         ["claude", "--version"],
         capture_output=True,
@@ -175,7 +175,7 @@ def main() -> None:
             context = {"github.base_ref": "main"}
             for key, value in outputs.items():
                 context[f"steps.prepare.outputs.{key}"] = value
-            prompt = expand(step["prompt"], context)
+            prompt = expand(template, context)
             if opts.probe:
                 prompt = PROBE
             events = run_claude(work, prompt, args)
@@ -187,7 +187,7 @@ def main() -> None:
             "claude_code": version,
             "setup": opts.setup,
             "probe": opts.probe,
-            "workflow": str(workflow.relative_to(LAB)),
+            "workflow": str(WORKFLOW.relative_to(LAB)),
             "branch": BRANCH,
             "prompt": prompt,
             "action_args": ACTION_ARGS,

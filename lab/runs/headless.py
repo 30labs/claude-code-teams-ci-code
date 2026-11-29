@@ -27,6 +27,7 @@ from review_step import (
     claude_step,
     expand,
     practice_repo,
+    without_guard,
 )
 
 LAB = Path(__file__).resolve().parents[1]
@@ -56,11 +57,12 @@ def replace(
 
 def scenarios() -> dict[str, tuple[str, list[str]]]:
     step = claude_step(WORKFLOW)
-    # Chapter 8's prompt: the workflow's, on a repository with
-    # no focus file, as the prepare step fills it in.
+    # Chapter 8's prompt: the workflow's before chapter 12 added
+    # its paragraph, on a repository with no focus file, as the
+    # prepare step fills it in.
     prompt = (
         expand(
-            step["prompt"],
+            without_guard(step["prompt"]),
             {
                 "github.base_ref": "main",
                 "steps.prepare.outputs.diff": (

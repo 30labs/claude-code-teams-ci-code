@@ -5,6 +5,8 @@ runs recorded for chapters 8 to 13 came before it. Every workflow
 also names a --permission-mode that no run outside chapter 12's
 hardened setup passed in claude_args. The tests compare those
 records with the arguments without it, and check the mode apart.
+Chapter 12's prompt paragraph is likewise only in its hardened
+runs; runs/review_step.py's without_guard takes it out.
 """
 
 FLAG = "--max-budget-usd"
