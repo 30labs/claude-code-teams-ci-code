@@ -1,0 +1,53 @@
+{
+  "date": "2026-11-29",
+  "claude_code": "2.1.332",
+  "branch": "store-refactor",
+  "prepare": {
+    "diff": "git diff origin/main...HEAD -- . ':(exclude)uv.lock'",
+    "focus": "These files take names and URLs from users. Check that no name\nreaches a file outside the saved directory, and that every\nrequest has a timeout and goes only where it was sent.\n\nThese files do arithmetic on lists. Check empty input, the\nfirst and last item, and totals that divide exactly.\n\nCheck that each changed test would fail if the code it covers\nbroke, rather than passing whatever the code returns.",
+    "lines": "227",
+    "skip": "false",
+    "limit": "400"
+  },
+  "prompt": "Review the change on this branch. Read it with\n`git diff origin/main...HEAD -- . ':(exclude)uv.lock'` and open\nany file you need for context. Report only defects that\nwould make the code wrong for some input: a wrong result,\na crash, a security hole. Skip style and naming. For each\nfinding give the file, the line in the file as it is on\nthis branch (not a line of the diff), and one sentence on\nwhat goes wrong. An empty list is a valid answer.\n\nThese files take names and URLs from users. Check that no name\nreaches a file outside the saved directory, and that every\nrequest has a timeout and goes only where it was sent.\n\nThese files do arithmetic on lists. Check empty input, the\nfirst and last item, and totals that divide exactly.\n\nCheck that each changed test would fail if the code it covers\nbroke, rather than passing whatever the code returns.\n",
+  "workflow_args": [
+    "--model",
+    "haiku",
+    "--max-turns",
+    "8",
+    "--setting-sources",
+    "project",
+    "--allowedTools",
+    "Bash(git diff:*),Read,Grep,Glob",
+    "--json-schema",
+    "{\"type\":\"object\",\"required\":[\"findings\"],\"properties\":{\"findings\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"file\",\"line\",\"problem\"],\"properties\":{\"file\":{\"type\":\"string\"},\"line\":{\"type\":\"integer\"},\"problem\":{\"type\":\"string\"}}}}}}"
+  ],
+  "local_only_args": [
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence"
+  ],
+  "subtype": "success",
+  "num_turns": 7,
+  "duration_ms": 21543,
+  "total_cost_usd": 0.0061250900000000014,
+  "structured_output": {
+    "findings": [
+      {
+        "file": "reports/storage/paths.py",
+        "line": 13,
+        "problem": "resolve_report only rejects '..' path parts, so an absolute name such as '/etc/hostname' makes root / name resolve outside the saved directory, and a symlink inside saved/ pointing elsewhere is also followed; the old store.py resolved the path and checked containment, which this change removed."
+      },
+      {
+        "file": "reports/stats.py",
+        "line": 26,
+        "problem": "rank = math.ceil(p / 100 * len(ordered)) uses float multiplication, so exact percentiles can round up one rank (e.g. 0.07 * 100 is 7.000000000000001, so percentile(samples, 7) on 100 values returns the 8th value); this predates the branch and was not run here."
+      },
+      {
+        "file": "tests/test_storage.py",
+        "line": 15,
+        "problem": "test_storage_refuses_a_name_outside_it only checks '../a.txt', so the absolute-path case from the deleted test_reports.py is no longer covered and the path-escape bug passes the suite."
+      }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "date": "2026-11-29",
+  "claude_code": "2.1.332",
+  "action_commit": "4411a9e9b0283becf4b924f7bce360fd7756c78c",
+  "branch": "median-bug",
+  "comment": "@claude why does median give the wrong answer for [1, 2, 3, 4]? Please explain; don't change any code.",
+  "tag_tools": [
+    "Glob",
+    "Grep",
+    "LS",
+    "Read",
+    "mcp__github_comment__update_claude_comment"
+  ],
+  "workflow_args": [
+    "--model",
+    "sonnet",
+    "--max-turns",
+    "12",
+    "--setting-sources",
+    "project"
+  ],
+  "local_only_args": [
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence"
+  ],
+  "exit_status": 0,
+  "subtype": "success",
+  "is_error": false,
+  "num_turns": 4,
+  "duration_ms": 8168,
+  "total_cost_usd": 0.055833999999999995,
+  "tool_calls": [
+    "ToolSearch",
+    "Read",
+    "mcp__github_comment__update_claude_comment"
+  ],
+  "permission_denials": [],
+  "final_text": "I posted the explanation as a comment on the PR and changed no code.\n\n`median()` in `stats.py` returns `ordered[len(ordered) // 2]`, which is only correct for odd-length lists. For `[1, 2, 3, 4]` that index is 2, so it returns `3`. The correct answer is `2.5`, the average of the two middle values. Every even-length list gets the upper-middle value instead of the average.\n\nI also noted that `median([])` raises an `IndexError`, where `mean()` raises a `ValueError`. The comment includes a possible fix, which I haven't applied. I offered to apply it and add tests if ben wants.",
+  "comment_updates": [
+    "### Why `median([1, 2, 3, 4])` is wrong\n\n- [x] Read `stats.py`\n- [x] Explain the cause (no code changed, as requested)\n\n**Cause:** `median()` in `stats.py:8-11` always returns a single element, `ordered[len(ordered) // 2]`. That is only correct when the list has an odd length.\n\nFor `[1, 2, 3, 4]`:\n- `len(ordered) // 2` is `4 // 2 = 2`.\n- `ordered[2]` is `3`, so the function returns `3`.\n- The correct median is the mean of the two middle values: `(2 + 3) / 2 = 2.5`.\n\nWith an even number of items there is no single middle element. The median is the average of the two middle ones, at indices `n // 2 - 1` and `n // 2`. The current code takes only the upper one. It returns the upper-middle value for every even-length list, so it is wrong for any of them.\n\n**Other problem in the same function:** unlike `mean()`, `median()` has no empty-list check. Its docstring says \"non-empty list\", but `median([])` raises an unhelpful `IndexError` instead of a `ValueError` like `mean()` does.\n\n**Possible fix (not applied):**\n```python\ndef median(values: list[float]) -> float:\n    if not values:\n        raise ValueError(\"median of an empty list\")\n    ordered = sorted(values)\n    mid = len(ordered) // 2\n    if len(ordered) % 2:\n        return ordered[mid]\n    return (ordered[mid - 1] + ordered[mid]) / 2\n```\n\nI can apply this and add tests if you'd like.\n\n[View job run](https://github.com/team/stats/actions/runs/$RUN_ID)"
+  ],
+  "user_request": "why does median give the wrong answer for [1, 2, 3, 4]? Please explain; don't change any code.",
+  "prompt_chars": 11986,
+  "stderr": ""
+}

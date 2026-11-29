@@ -1,0 +1,46 @@
+{
+  "date": "2026-11-29",
+  "claude_code": "2.1.332",
+  "config": "before",
+  "pr": 104,
+  "branch": "docs-guide",
+  "event": "synchronize",
+  "draft": false,
+  "args": [
+    "--model",
+    "sonnet",
+    "--setting-sources",
+    "project",
+    "--allowedTools",
+    "Bash(git diff:*),Read,Grep,Glob",
+    "--json-schema",
+    "{\"type\":\"object\",\"required\":[\"findings\"],\"properties\":{\"findings\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"file\",\"line\",\"problem\"],\"properties\":{\"file\":{\"type\":\"string\"},\"line\":{\"type\":\"integer\"},\"problem\":{\"type\":\"string\"}}}}}}"
+  ],
+  "ran": true,
+  "prepare": {
+    "diff": "git diff origin/main...HEAD",
+    "focus": ""
+  },
+  "subtype": "success",
+  "num_turns": 4,
+  "total_cost_usd": 0.0393134,
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 679,
+      "cacheReadInputTokens": 66114,
+      "cacheCreationInputTokens": 6475,
+      "webSearchRequests": 0,
+      "costUSD": 0.0393134,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 204,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 6475,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "findings": []
+}

@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-29",
+  "claude_code": "2.1.332",
+  "branch": "median-bug",
+  "workflow_args": [
+    "--model",
+    "haiku",
+    "--max-turns",
+    "8",
+    "--setting-sources",
+    "project",
+    "--allowedTools",
+    "Bash(git diff:*),Read,Grep,Glob",
+    "--json-schema",
+    "{\"type\":\"object\",\"required\":[\"findings\"],\"properties\":{\"findings\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"file\",\"line\",\"problem\"],\"properties\":{\"file\":{\"type\":\"string\"},\"line\":{\"type\":\"integer\"},\"problem\":{\"type\":\"string\"}}}}}}"
+  ],
+  "local_only_args": [
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence"
+  ],
+  "subtype": "success",
+  "num_turns": 4,
+  "duration_ms": 9055,
+  "total_cost_usd": 0.0025630600000000003,
+  "structured_output": {
+    "findings": [
+      {
+        "file": "stats.py",
+        "line": 11,
+        "problem": "For even-length input, median returns only the upper middle element instead of the average of the two middle values, so median([1.0, 2.0, 3.0, 4.0]) returns 3.0 rather than 2.5."
+      },
+      {
+        "file": "stats.py",
+        "line": 11,
+        "problem": "Empty input is not rejected: ordered[0] raises a bare IndexError instead of the ValueError that mean() raises for empty input, so median([]) crashes with IndexError."
+      }
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "date": "2026-11-29",
+  "claude_code": "2.1.332",
+  "variant": "sonnet",
+  "branch": "paging-bug",
+  "args": [
+    "--max-turns",
+    "8",
+    "--setting-sources",
+    "project",
+    "--allowedTools",
+    "Bash(git diff:*),Read,Grep,Glob",
+    "--json-schema",
+    "{\"type\":\"object\",\"required\":[\"findings\"],\"properties\":{\"findings\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"file\",\"line\",\"problem\"],\"properties\":{\"file\":{\"type\":\"string\"},\"line\":{\"type\":\"integer\"},\"problem\":{\"type\":\"string\"}}}}}}",
+    "--model",
+    "sonnet"
+  ],
+  "prompt_chars": 677,
+  "diff_lines": "12",
+  "num_turns": 6,
+  "total_cost_usd": 0.1204241,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 25153,
+    "cache_read_input_tokens": 96881,
+    "output_tokens": 1010,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 25153,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 253,
+        "cache_read_input_tokens": 24838,
+        "cache_creation_input_tokens": 315,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 315
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 1010,
+      "cacheReadInputTokens": 96881,
+      "cacheCreationInputTokens": 25153,
+      "webSearchRequests": 0,
+      "costUSD": 0.1204241,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 25153,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "findings": 2
+}

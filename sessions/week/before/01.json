@@ -1,0 +1,52 @@
+{
+  "date": "2026-11-29",
+  "claude_code": "2.1.332",
+  "config": "before",
+  "pr": 101,
+  "branch": "paging-bug",
+  "event": "opened",
+  "draft": false,
+  "args": [
+    "--model",
+    "sonnet",
+    "--setting-sources",
+    "project",
+    "--allowedTools",
+    "Bash(git diff:*),Read,Grep,Glob",
+    "--json-schema",
+    "{\"type\":\"object\",\"required\":[\"findings\"],\"properties\":{\"findings\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"file\",\"line\",\"problem\"],\"properties\":{\"file\":{\"type\":\"string\"},\"line\":{\"type\":\"integer\"},\"problem\":{\"type\":\"string\"}}}}}}"
+  ],
+  "ran": true,
+  "prepare": {
+    "diff": "git diff origin/main...HEAD",
+    "focus": ""
+  },
+  "subtype": "success",
+  "num_turns": 6,
+  "total_cost_usd": 0.04222990000000001,
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 716,
+      "cacheReadInputTokens": 115339,
+      "cacheCreationInputTokens": 5878,
+      "webSearchRequests": 0,
+      "costUSD": 0.04222990000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 5878,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "findings": [
+    {
+      "file": "reports/paging.py",
+      "line": 8,
+      "problem": "page_count uses total // size + 1 instead of ceiling division, so it overcounts by one when total is an exact multiple of size (e.g. page_count(10, 5) returns 3), making page() accept a nonexistent page and last_page() return an empty list."
+    }
+  ]
+}

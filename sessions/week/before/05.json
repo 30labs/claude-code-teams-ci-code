@@ -1,0 +1,52 @@
+{
+  "date": "2026-11-29",
+  "claude_code": "2.1.332",
+  "config": "before",
+  "pr": 102,
+  "branch": "store-refactor",
+  "event": "synchronize",
+  "draft": false,
+  "args": [
+    "--model",
+    "sonnet",
+    "--setting-sources",
+    "project",
+    "--allowedTools",
+    "Bash(git diff:*),Read,Grep,Glob",
+    "--json-schema",
+    "{\"type\":\"object\",\"required\":[\"findings\"],\"properties\":{\"findings\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"file\",\"line\",\"problem\"],\"properties\":{\"file\":{\"type\":\"string\"},\"line\":{\"type\":\"integer\"},\"problem\":{\"type\":\"string\"}}}}}}"
+  ],
+  "ran": true,
+  "prepare": {
+    "diff": "git diff origin/main...HEAD",
+    "focus": ""
+  },
+  "subtype": "success",
+  "num_turns": 3,
+  "total_cost_usd": 0.075153,
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 498,
+      "cacheReadInputTokens": 42330,
+      "cacheCreationInputTokens": 16483,
+      "webSearchRequests": 0,
+      "costUSD": 0.075153,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 243,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16483,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "findings": [
+    {
+      "file": "reports/storage/paths.py",
+      "line": 11,
+      "problem": "The new check only rejects names containing a \"..\" part, so an absolute name such as \"/etc/hostname\" passes. `root / name` then discards `root`, and `read_report` reads any file on disk. The old `resolve()` plus `is_relative_to` check blocked this, and so did symlinks that point outside root. The removed test covered the absolute-path case."
+    }
+  ]
+}

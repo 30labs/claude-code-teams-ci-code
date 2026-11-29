@@ -1,0 +1,52 @@
+{
+  "date": "2026-11-29",
+  "claude_code": "2.1.332",
+  "config": "before",
+  "pr": 103,
+  "branch": "list-suffix",
+  "event": "opened",
+  "draft": true,
+  "args": [
+    "--model",
+    "sonnet",
+    "--setting-sources",
+    "project",
+    "--allowedTools",
+    "Bash(git diff:*),Read,Grep,Glob",
+    "--json-schema",
+    "{\"type\":\"object\",\"required\":[\"findings\"],\"properties\":{\"findings\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"file\",\"line\",\"problem\"],\"properties\":{\"file\":{\"type\":\"string\"},\"line\":{\"type\":\"integer\"},\"problem\":{\"type\":\"string\"}}}}}}"
+  ],
+  "ran": true,
+  "prepare": {
+    "diff": "git diff origin/main...HEAD",
+    "focus": ""
+  },
+  "subtype": "success",
+  "num_turns": 4,
+  "total_cost_usd": 0.0345822,
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 491,
+      "cacheReadInputTokens": 66402,
+      "cacheCreationInputTokens": 5755,
+      "webSearchRequests": 0,
+      "costUSD": 0.0345822,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 200,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 5755,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "findings": [
+    {
+      "file": "reports/store.py",
+      "line": 28,
+      "problem": "root.iterdir() raises FileNotFoundError when the reports directory doesn't exist, whereas the old root.glob(\"*.txt\") returned an empty list, so list_reports now crashes for a missing root (e.g. default \"saved\" before any report is saved)."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-29",
+  "claude_code": "2.1.332",
+  "scenario": "unlocked_bypass",
+  "managed_file": {
+    "model": "haiku",
+    "permissions": {
+      "deny": [
+        "Bash(curl:*)",
+        "Bash(wget:*)",
+        "Read(./.env)",
+        "Read(./secrets/**)"
+      ]
+    }
+  },
+  "session": {
+    "args": [
+      "--dangerously-skip-permissions"
+    ],
+    "exit": 0,
+    "stamp_created": true,
+    "out_created": true,
+    "stderr": "Ignoring 3 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects[\"/home/dev/app\"].hasTrustDialogAccepted: true in /home/dev/.claude.json.",
+    "subtype": "success",
+    "models": [
+      "claude-haiku-5-5"
+    ],
+    "refused": [
+      "curl --version"
+    ],
+    "answer": "- `git log --oneline -1` returned `ac297a4 base`.\n- `touch build.stamp` completed with no output.\n- `curl --version` was denied by the permission system, so it did not run.\n- `mkdir out` completed with no output.",
+    "num_turns": 5,
+    "total_cost_usd": 0.0012641000000000002
+  },
+  "doctor": [
+    "Managed settings (remote): none configured for this organization",
+    "Organization policy: Loaded from api.anthropic.com"
+  ],
+  "remote_settings": {}
+}

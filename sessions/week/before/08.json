@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-29",
+  "claude_code": "2.1.332",
+  "config": "before",
+  "pr": 103,
+  "branch": "list-suffix",
+  "event": "ready_for_review",
+  "draft": false,
+  "args": [
+    "--model",
+    "sonnet",
+    "--setting-sources",
+    "project",
+    "--allowedTools",
+    "Bash(git diff:*),Read,Grep,Glob",
+    "--json-schema",
+    "{\"type\":\"object\",\"required\":[\"findings\"],\"properties\":{\"findings\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"file\",\"line\",\"problem\"],\"properties\":{\"file\":{\"type\":\"string\"},\"line\":{\"type\":\"integer\"},\"problem\":{\"type\":\"string\"}}}}}}"
+  ],
+  "ran": false,
+  "why": "event not listed"
+}

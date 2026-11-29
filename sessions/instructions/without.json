@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-29",
+  "claude_code": "2.1.332",
+  "variant": "without",
+  "models": [
+    "claude-haiku-5-5"
+  ],
+  "files": [
+    "stats.py"
+  ],
+  "num_turns": 4,
+  "total_cost_usd": 0.0025279400000000002
+}

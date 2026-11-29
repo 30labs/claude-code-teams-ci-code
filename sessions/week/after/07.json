@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-29",
+  "claude_code": "2.1.332",
+  "config": "after",
+  "pr": 104,
+  "branch": "docs-guide",
+  "event": "opened",
+  "draft": false,
+  "args": [
+    "--model",
+    "haiku",
+    "--max-turns",
+    "8",
+    "--setting-sources",
+    "project",
+    "--allowedTools",
+    "Bash(git diff:*),Read,Grep,Glob",
+    "--json-schema",
+    "{\"type\":\"object\",\"required\":[\"findings\"],\"properties\":{\"findings\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"file\",\"line\",\"problem\"],\"properties\":{\"file\":{\"type\":\"string\"},\"line\":{\"type\":\"integer\"},\"problem\":{\"type\":\"string\"}}}}}}",
+    "--max-budget-usd",
+    "0.05"
+  ],
+  "ran": false,
+  "prepare": {
+    "diff": "git diff origin/main...HEAD -- . ':(exclude)uv.lock'",
+    "focus": "",
+    "lines": "29",
+    "skip": "true",
+    "limit": "400"
+  },
+  "why": "prepare skipped it"
+}

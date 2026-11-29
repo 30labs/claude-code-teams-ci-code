@@ -1,0 +1,99 @@
+{
+  "date": "2026-11-29",
+  "claude_code": "2.1.332",
+  "scenario": "file-lines",
+  "prompt": "Review the change on this branch. Read it with\n`git diff origin/main...HEAD` and open\nany file you need for context. Report only defects that\nwould make the code wrong for some input: a wrong result,\na crash, a security hole. Skip style and naming. For each\nfinding give the file, the line in the file as it is on\nthis branch (not a line of the diff), and one sentence on\nwhat goes wrong. An empty list is a valid answer.\n",
+  "args": [
+    "--model",
+    "haiku",
+    "--max-turns",
+    "8",
+    "--setting-sources",
+    "project",
+    "--allowedTools",
+    "Bash(git diff:*),Read,Grep,Glob",
+    "--json-schema",
+    "{\"type\":\"object\",\"required\":[\"findings\"],\"properties\":{\"findings\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"file\",\"line\",\"problem\"],\"properties\":{\"file\":{\"type\":\"string\"},\"line\":{\"type\":\"integer\"},\"problem\":{\"type\":\"string\"}}}}}}"
+  ],
+  "local_only_args": [
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence"
+  ],
+  "exit_status": 0,
+  "stderr": "",
+  "result_keys": [
+    "api_error_status",
+    "credential_expires_at",
+    "duration_api_ms",
+    "duration_ms",
+    "fast_mode_disabled_reason",
+    "fast_mode_state",
+    "first_content_frame_ms",
+    "is_error",
+    "modelUsage",
+    "num_turns",
+    "permission_denials",
+    "queued_turn_count",
+    "result",
+    "result_index",
+    "safety_stops",
+    "session_id",
+    "stop_reason",
+    "structured_output",
+    "subagent_stats",
+    "subtype",
+    "terminal_reason",
+    "time_to_request_ms",
+    "total_cost_usd",
+    "ttft_ms",
+    "ttft_stream_ms",
+    "type",
+    "usage",
+    "uuid"
+  ],
+  "type": "result",
+  "subtype": "success",
+  "is_error": false,
+  "num_turns": 6,
+  "duration_ms": 12177,
+  "total_cost_usd": 0.0033654099999999997,
+  "structured_output": {
+    "findings": [
+      {
+        "file": "stats.py",
+        "line": 11,
+        "problem": "median returns the upper middle element for even-length lists (median([1, 2, 3, 4]) gives 3 instead of 2.5); it should average the two middle values when the length is even."
+      }
+    ]
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01PxDqPRkbjViNWQHsUghbRj",
+      "tool_input": {
+        "command": "cat -n stats.py && git rev-parse --abbrev-ref HEAD && python3 -I -c \"import stats; print(stats.median([1,2,3,4]))\"",
+        "description": "Show file with line numbers and check median on even input"
+      }
+    }
+  ],
+  "modelUsage": {
+    "claude-haiku-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 1500,
+      "cacheReadInputTokens": 119001,
+      "cacheCreationInputTokens": 7121,
+      "webSearchRequests": 0,
+      "costUSD": 0.0033654099999999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 622,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 7121,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "result": "{\"findings\":[{\"file\":\"stats.py\",\"line\":11,\"problem\":\"median returns the upper middle element for even-length lists (median([1, 2, 3, 4]) gives 3 instead of 2.5); it should average the two middle values when the length is even.\"}]}"
+}

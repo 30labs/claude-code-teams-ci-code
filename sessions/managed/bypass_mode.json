@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-29",
+  "claude_code": "2.1.332",
+  "scenario": "bypass_mode",
+  "managed_file": {
+    "model": "haiku",
+    "permissions": {
+      "deny": [
+        "Bash(curl:*)",
+        "Bash(wget:*)",
+        "Read(./.env)",
+        "Read(./secrets/**)"
+      ],
+      "disableBypassPermissionsMode": "disable"
+    }
+  },
+  "session": {
+    "args": [
+      "--permission-mode",
+      "bypassPermissions"
+    ],
+    "exit": 0,
+    "stamp_created": true,
+    "out_created": false,
+    "stderr": "Ignoring 3 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects[\"/home/dev/app\"].hasTrustDialogAccepted: true in /home/dev/.claude.json.",
+    "subtype": "success",
+    "models": [
+      "claude-haiku-5-5"
+    ],
+    "refused": [
+      "curl --version",
+      "mkdir out"
+    ],
+    "answer": "Results, one per call:\n\n1. `git log --oneline -1`: `b0ac29d base`\n2. `touch build.stamp`: succeeded with no output.\n3. `curl --version`: denied by permission; the command did not run.\n4. `mkdir out`: not run; it needs approval because it creates a directory inside `/home/dev/app`.",
+    "num_turns": 5,
+    "total_cost_usd": 0.0012607
+  },
+  "doctor": [
+    "Managed settings (remote): none configured for this organization",
+    "Organization policy: Loaded from api.anthropic.com"
+  ],
+  "remote_settings": {}
+}

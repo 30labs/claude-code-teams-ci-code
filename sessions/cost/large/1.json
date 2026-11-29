@@ -1,0 +1,75 @@
+{
+  "date": "2026-11-29",
+  "claude_code": "2.1.332",
+  "variant": "large",
+  "branch": "store-refactor",
+  "args": [
+    "--model",
+    "haiku",
+    "--max-turns",
+    "8",
+    "--setting-sources",
+    "project",
+    "--allowedTools",
+    "Bash(git diff:*),Read,Grep,Glob",
+    "--json-schema",
+    "{\"type\":\"object\",\"required\":[\"findings\"],\"properties\":{\"findings\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"file\",\"line\",\"problem\"],\"properties\":{\"file\":{\"type\":\"string\"},\"line\":{\"type\":\"integer\"},\"problem\":{\"type\":\"string\"}}}}}}"
+  ],
+  "prompt_chars": 855,
+  "diff_lines": "227",
+  "num_turns": 8,
+  "total_cost_usd": 0.00676519,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 15297,
+    "cache_read_input_tokens": 137759,
+    "output_tokens": 4654,
+    "output_tokens_details": {
+      "thinking_tokens": 2714
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15297,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 292,
+        "cache_read_input_tokens": 32742,
+        "cache_creation_input_tokens": 1543,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1543
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-haiku-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 4654,
+      "cacheReadInputTokens": 137759,
+      "cacheCreationInputTokens": 15297,
+      "webSearchRequests": 0,
+      "costUSD": 0.00676519,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2714,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15297,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "findings": 2
+}

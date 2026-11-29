@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-29",
+  "claude_code": "2.1.332",
+  "branch": "summary-range",
+  "prepare": {
+    "diff": "git diff origin/main...HEAD -- . ':(exclude)uv.lock'",
+    "focus": "Check that each changed test would fail if the code it covers\nbroke, rather than passing whatever the code returns.",
+    "lines": "13",
+    "skip": "false",
+    "limit": "400"
+  },
+  "prompt": "Review the change on this branch. Read it with\n`git diff origin/main...HEAD -- . ':(exclude)uv.lock'` and open\nany file you need for context. Report only defects that\nwould make the code wrong for some input: a wrong result,\na crash, a security hole. Skip style and naming. For each\nfinding give the file, the line in the file as it is on\nthis branch (not a line of the diff), and one sentence on\nwhat goes wrong. An empty list is a valid answer.\n\nCheck that each changed test would fail if the code it covers\nbroke, rather than passing whatever the code returns.\n",
+  "workflow_args": [
+    "--model",
+    "haiku",
+    "--max-turns",
+    "8",
+    "--setting-sources",
+    "project",
+    "--allowedTools",
+    "Bash(git diff:*),Read,Grep,Glob",
+    "--json-schema",
+    "{\"type\":\"object\",\"required\":[\"findings\"],\"properties\":{\"findings\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"file\",\"line\",\"problem\"],\"properties\":{\"file\":{\"type\":\"string\"},\"line\":{\"type\":\"integer\"},\"problem\":{\"type\":\"string\"}}}}}}"
+  ],
+  "local_only_args": [
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence"
+  ],
+  "subtype": "success",
+  "num_turns": 5,
+  "duration_ms": 15278,
+  "total_cost_usd": 0.003373380000000001,
+  "structured_output": {
+    "findings": []
+  }
+}

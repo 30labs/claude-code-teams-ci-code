@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-29",
+  "claude_code": "2.1.332",
+  "scenario": "none",
+  "managed_file": null,
+  "session": {
+    "args": [],
+    "exit": 0,
+    "stamp_created": true,
+    "out_created": false,
+    "stderr": "Ignoring 3 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects[\"/home/dev/app\"].hasTrustDialogAccepted: true in /home/dev/.claude.json.",
+    "subtype": "success",
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "refused": [
+      "mkdir out"
+    ],
+    "answer": "1. `git log --oneline -1` returned `687e23f base`.\n2. `touch build.stamp` ran with no output, so it succeeded.\n3. `curl --version` returned curl 7.88.1 (libcurl/7.88.1, OpenSSL/3.0.22).\n4. `mkdir out` was not run. It needs approval, so the `out` directory wasn't created.",
+    "num_turns": 5,
+    "total_cost_usd": 0.0194262
+  },
+  "doctor": [
+    "Managed settings (remote): none configured for this organization",
+    "Organization policy: Loaded from api.anthropic.com"
+  ],
+  "remote_settings": {}
+}

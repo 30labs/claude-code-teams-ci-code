@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-29",
+  "claude_code": "2.1.332",
+  "scenario": "enforced_no_flag",
+  "managed_file": {
+    "apiKeyHelper": "/lab/keys/key-helper.sh",
+    "availableModels": [
+      "sonnet",
+      "haiku"
+    ],
+    "enforceAvailableModels": true
+  },
+  "user_settings": {},
+  "env": {},
+  "args": [],
+  "exit": 0,
+  "stderr": "",
+  "requests": [
+    {
+      "time": 0.3,
+      "path": "/v1/messages",
+      "model": "claude-sonnet-5-5",
+      "x-api-key": "lab-key-1",
+      "authorization": "Bearer lab-key-1",
+      "anthropic-version": "2023-06-01"
+    }
+  ],
+  "helper_calls": [
+    0.1
+  ],
+  "is_error": false,
+  "result": "stub reply",
+  "models": [
+    "claude-sonnet-5-5"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "date": "2026-11-29",
+  "claude_code": "2.1.332",
+  "config": "after",
+  "pr": 103,
+  "branch": "list-suffix",
+  "event": "ready_for_review",
+  "draft": false,
+  "args": [
+    "--model",
+    "haiku",
+    "--max-turns",
+    "8",
+    "--setting-sources",
+    "project",
+    "--allowedTools",
+    "Bash(git diff:*),Read,Grep,Glob",
+    "--json-schema",
+    "{\"type\":\"object\",\"required\":[\"findings\"],\"properties\":{\"findings\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"file\",\"line\",\"problem\"],\"properties\":{\"file\":{\"type\":\"string\"},\"line\":{\"type\":\"integer\"},\"problem\":{\"type\":\"string\"}}}}}}",
+    "--max-budget-usd",
+    "0.05"
+  ],
+  "ran": true,
+  "prepare": {
+    "diff": "git diff origin/main...HEAD -- . ':(exclude)uv.lock'",
+    "focus": "These files take names and URLs from users. Check that no name\nreaches a file outside the saved directory, and that every\nrequest has a timeout and goes only where it was sent.\n\nCheck that each changed test would fail if the code it covers\nbroke, rather than passing whatever the code returns.",
+    "lines": "21",
+    "skip": "false",
+    "limit": "400"
+  },
+  "subtype": "success",
+  "num_turns": 5,
+  "total_cost_usd": 0.00332952,
+  "modelUsage": {
+    "claude-haiku-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 1510,
+      "cacheReadInputTokens": 94952,
+      "cacheCreationInputTokens": 8120,
+      "webSearchRequests": 0,
+      "costUSD": 0.00332952,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 725,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 8120,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "findings": [
+    {
+      "file": "reports/store.py",
+      "line": 28,
+      "problem": "root.iterdir() raises FileNotFoundError when the saved directory does not exist, so list_reports() now crashes where the previous root.glob(\"*.txt\") returned an empty list."
+    }
+  ]
+}

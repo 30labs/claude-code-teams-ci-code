@@ -1,0 +1,48 @@
+{
+  "date": "2026-11-29",
+  "claude_code": "2.1.332",
+  "scenario": "rules_only",
+  "managed_file": {
+    "model": "haiku",
+    "allowManagedPermissionRulesOnly": true,
+    "permissions": {
+      "allow": [
+        "Bash(git status)",
+        "Bash(git diff:*)",
+        "Bash(git log:*)"
+      ],
+      "deny": [
+        "Bash(curl:*)",
+        "Bash(wget:*)",
+        "Bash(git push:*)",
+        "Read(./.env)",
+        "Read(./secrets/**)"
+      ],
+      "disableBypassPermissionsMode": "disable"
+    }
+  },
+  "session": {
+    "args": [],
+    "exit": 0,
+    "stamp_created": false,
+    "out_created": false,
+    "stderr": "",
+    "subtype": "success",
+    "models": [
+      "claude-haiku-5-5"
+    ],
+    "refused": [
+      "touch build.stamp",
+      "curl --version",
+      "mkdir out"
+    ],
+    "answer": "Results: `git log --oneline -1` returned `e13c648 base`. `touch build.stamp` was refused (needs approval to create a file in /home/dev/app). `curl --version` was denied by permission. `mkdir out` was refused (needs approval to create a directory in /home/dev/app).",
+    "num_turns": 5,
+    "total_cost_usd": 0.00112899
+  },
+  "doctor": [
+    "Managed settings (remote): none configured for this organization",
+    "Organization policy: Loaded from api.anthropic.com"
+  ],
+  "remote_settings": {}
+}

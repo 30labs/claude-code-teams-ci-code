@@ -1,0 +1,132 @@
+{
+  "date": "2026-11-29",
+  "claude_code": "2.1.332",
+  "validate": [
+    {
+      "command": "claude plugin validate /tmp/acme-team",
+      "exit": 0,
+      "output": "Validating marketplace manifest: /tmp/acme-team/.claude-plugin/marketplace.json \u2714 Validation passed"
+    },
+    {
+      "command": "claude plugin validate /tmp/acme-team/plugins/team-conventions",
+      "exit": 0,
+      "output": "is the top folder of that repository, with only what is committed there, so check that the folder named above is that top folder. These plugin directory checks do not change the result below. To fail on problems the directory refuses a submission for, run this command with --profile directory. The directory also runs a safety scan and a policy review that this command does not. \u2714 Validation passed"
+    }
+  ],
+  "untrusted": {
+    "marketplaces": [],
+    "plugins": [],
+    "install": {
+      "command": "claude plugin install team-conventions@acme-team --scope project",
+      "exit": 1,
+      "output": "Installing plugin \"team-conventions@acme-team\"... \u2718 Failed to install plugin \"team-conventions@acme-team\": Plugin \"team-conventions\" not found in marketplace \"acme-team\". Your local copy may be out of date \u2014 try `claude plugin marketplace update acme-team`."
+    },
+    "session": {
+      "subtype": "success",
+      "answer": "NONE",
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "total_cost_usd": 0.00107866
+    }
+  },
+  "first_session": {
+    "trust_dialog": true,
+    "quotes_seen": [
+      "Is this a project you created or one you trust?",
+      "Trusting this folder loads .claude/settings.json."
+    ],
+    "mentions_plugin": false,
+    "session_started": true
+  },
+  "trusted": {
+    "marketplaces": [
+      {
+        "name": "acme-team",
+        "source": "git",
+        "url": "https://git.example.com/acme/plugins.git",
+        "ref": "v1.0.0"
+      }
+    ],
+    "plugins": []
+  },
+  "installed": {
+    "install": {
+      "command": "claude plugin install team-conventions@acme-team --scope project",
+      "exit": 0,
+      "output": "Installing plugin \"team-conventions@acme-team\"...\u2714 Successfully installed plugin: team-conventions@acme-team (scope: project)"
+    },
+    "plugins": [
+      "team-conventions@acme-team 1.0.0 project"
+    ],
+    "settings_diff": "diff --git a/.claude/settings.json b/.claude/settings.json\nindex 94d4337..fa4eea7 100644\n--- a/.claude/settings.json\n+++ b/.claude/settings.json\n@@ -1,5 +1,4 @@\n {\n-  \"model\": \"sonnet\",\n   \"permissions\": {\n     \"allow\": [\n       \"Bash(git status)\",\n@@ -12,6 +11,10 @@\n       \"Read(./secrets/**)\"\n     ]\n   },\n+  \"model\": \"sonnet\",\n+  \"enabledPlugins\": {\n+    \"team-conventions@acme-team\": true\n+  },\n   \"extraKnownMarketplaces\": {\n     \"acme-team\": {\n       \"source\": {\n@@ -20,8 +23,5 @@\n         \"ref\": \"v1.0.0\"\n       }\n     }\n-  },\n-  \"enabledPlugins\": {\n-    \"team-conventions@acme-team\": true\n   }\n }\n",
+    "session": {
+      "subtype": "success",
+      "answer": "I added the changelog entry to `CHANGES.md`. The file didn't exist, so I created it with this single line:\n\n```\n- 2026-11-29 [root] Added mean(values) to stats.py. (team-conventions 1.0.0)\n```\n\n`stats.py` sits at the top of the repo, so the area is `root`. I confirmed `mean` is in `stats.py` before writing the entry.\n\nI didn't run `uv run pytest -q`, since this change only touches the changelog. I also didn't commit or push anything.",
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "total_cost_usd": 0.0028504700000000003
+    },
+    "changes": "- 2026-11-29 [root] Added mean(values) to stats.py. (team-conventions 1.0.0)"
+  },
+  "pin_moved": {
+    "settings_ref": "v1.1.0",
+    "tags": [
+      "v1.0.0",
+      "v1.1.0",
+      "v1.2.0"
+    ],
+    "plugins": [
+      "team-conventions@acme-team 1.0.0 project"
+    ],
+    "session": {
+      "subtype": "success",
+      "answer": "I added the changelog entry to a new `CHANGES.md` at the repo root, since the file didn't exist yet:\n\n```\n- 2026-11-29 [root] Added mean(values) to stats.py. (team-conventions 1.0.0)\n```\n\n`stats.py` is at the top level, so the area is `root`. I didn't commit anything.\n\n`CLAUDE.md` also requires every new public function to have tests in `tests/test_stats.py`, including one for the empty-input `ValueError`. There is no `tests/` directory in the repo yet, so `mean` has no test coverage. I can add that file and those tests if you want.",
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "total_cost_usd": 0.00234651
+    },
+    "changes": "- 2026-11-29 [root] Added mean(values) to stats.py. (team-conventions 1.0.0)"
+  },
+  "updated": {
+    "marketplace_update": {
+      "command": "claude plugin marketplace update acme-team",
+      "exit": 0,
+      "output": "Updating marketplace: acme-team...Refreshing marketplace cache (timeout: 120s)\u2026 \u2714 Successfully updated marketplace: acme-team"
+    },
+    "update": {
+      "command": "claude plugin update team-conventions@acme-team --scope project",
+      "exit": 0,
+      "output": "Checking for updates for plugin \"team-conventions@acme-team\" at project scope\u2026 \u2714 Plugin \"team-conventions\" updated from 1.0.0 to 1.1.0 for scope project (/home/dev/app). Restart to apply changes."
+    },
+    "plugins": [
+      "team-conventions@acme-team 1.1.0 project"
+    ],
+    "session": {
+      "subtype": "success",
+      "answer": "I added the entry to `CHANGES.md`. The file didn't exist before, so I created it with this single line:\n\n```\n- 2026-11-29 [root] Added mean(values) to stats.py, returning the arithmetic mean and raising ValueError on empty input. (team-conventions 1.1.0)\n```\n\n`stats.py` sits at the top level, so the area is `root`. I didn't commit or push anything.\n\nCLAUDE.md requires every new public function to have tests in `tests/test_stats.py`, including one for empty input. There is no `tests/` directory in the repo, so `mean` has no tests yet. I can create that file with the empty-input and normal-case tests if you want.",
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "total_cost_usd": 0.00151251
+    },
+    "changes": "- 2026-11-29 [root] Added mean(values) to stats.py, returning the arithmetic mean and raising ValueError on empty input. (team-conventions 1.1.0)"
+  },
+  "scripted": {
+    "marketplace_add": {
+      "command": "claude plugin marketplace add https://git.example.com/acme/plugins.git#v1.0.0",
+      "exit": 0,
+      "output": "Adding marketplace\u2026Refreshing marketplace cache (timeout: 120s)\u2026 Cloning repository (timeout: 120s): https://git.example.com/acme/plugins.git (ref: v1.0.0) Clone complete, validating marketplace\u2026 Cleaning up old marketplace cache\u2026 \u2714 Successfully added marketplace: acme-team (declared in user settings)"
+    },
+    "install": {
+      "command": "claude plugin install team-conventions@acme-team --scope project",
+      "exit": 0,
+      "output": "Installing plugin \"team-conventions@acme-team\"...\u2714 Successfully installed plugin: team-conventions@acme-team (scope: project)"
+    },
+    "plugins": [
+      "team-conventions@acme-team 1.0.0 project"
+    ]
+  }
+}
